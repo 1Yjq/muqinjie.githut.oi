@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>致最爱的妈妈 💐</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #ffe6f0;
+    overflow: hidden;
+    padding-top: constant(safe-area-inset-top);
+    padding-top: env(safe-area-inset-top);
+}
+.heart-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: heartMove 5s linear infinite;
+    opacity: 0;
+    z-index: 1;
+}
+.heart {
+    width: 8px;
+    height: 8px;
+    background-color: #ff4d94;
+    transform: rotate(45deg);
+}
+.heart:before, .heart:after {
+    content: '';
+    position: absolute;
+    width: var(--pseudo-size, 8px);
+    height: var(--pseudo-size, 8px);
+    background-color: var(--heart-color, #ff4d94);
+    border-radius: 50%;
+}
+.heart:before { top: -4px; left: 0; }
+.heart:after { top: 0; left: -4px; }
+.love-text {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #d63384;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    white-space: nowrap;
+}
+@keyframes heartMove {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh); opacity: 0; }
+}
+.card {
+    position: relative;
+    width: 90vw;
+    max-width: 320px;
+    height: 55vh;
+    max-height: 400px;
+    perspective: 1500px;
+    z-index: 2;
+}
+.card-front, .card-inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.6s ease;
+    background-color: #ffc2d1;
+}
+.card-inside {
+    background-color: #ffd6e0;
+    transform: rotateY(180deg);
+    padding: 0 20px;
+}
+#open { display: none; }
+.open {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 5;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+#open:checked ~ .open {
+    pointer-events: none;
+    cursor: default;
+}
+
+/* 康乃馨：大幅上移，不遮挡文字，完美居中 */
+.carnation {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 110px;
+    display: none;
+    z-index: 3;
+}
+.c-petal {
+    position: absolute;
+    width: 40px;
+    height: 52px;
+    background-color: #ff8da1;
+    border-radius: 50%;
+    opacity: 0;
+    transform-origin: center bottom;
+    left: 50%;
+    top: 50%;
+    margin-left: -20px;
+    margin-top: -26px;
+}
+@keyframes carnationBloom {
+    0% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+    100% { opacity: 1; transform: scale(1) rotate(var(--rotate)); }
+}
+#open:checked ~ .carnation { display: block; }
+#open:checked ~ .carnation .c-petal {
+    animation: carnationBloom 1.5s ease forwards;
+}
+.c-petal1 { --rotate: 0deg; animation-delay: 0.2s; }
+.c-petal2 { --rotate: 45deg; animation-delay: 0.4s; }
+.c-petal3 { --rotate: 90deg; animation-delay: 0.6s; }
+.c-petal4 { --rotate: 135deg; animation-delay: 0.8s; }
+.c-petal5 { --rotate: 180deg; animation-delay: 1.0s; }
+.c-petal6 { --rotate: 225deg; animation-delay: 1.2s; }
+.c-petal7 { --rotate: 270deg; animation-delay: 1.4s; }
+.c-petal8 { --rotate: 315deg; animation-delay: 1.6s; }
+
+#open:checked ~ .card-front { transform: rotateY(-180deg); }
+#open:checked ~ .card-inside { transform: rotateY(0); }
+.text-one {
+    text-align: center;
+    color: #d63384;
+    width: 100%;
+    line-height: 1.5;
+}
+.text-one h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+.text-one p {
+    font-size: 14px;
+    margin: 4px 0;
+}
+.signature {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+    color: #d63384;
+}
+.egg-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.agree-btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    background-color: #ff4d94;
+    color: white;
+}
+.success-tip {
+    margin-top: 12px;
+    color: #d63384;
+    font-size: 16px;
+    font-weight: bold;
+    display: none;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="hearts-container"></div>
+<div class="card">
+    <input type="checkbox" id="open">
+    <label for="open" class="open"></label>
+    
+    <div class="carnation">
+        <div class="c-petal c-petal1"></div>
+        <div class="c-petal c-petal2"></div>
+        <div class="c-petal c-petal3"></div>
+        <div class="c-petal c-petal4"></div>
+        <div class="c-petal c-petal5"></div>
+        <div class="c-petal c-petal6"></div>
+        <div class="c-petal c-petal7"></div>
+        <div class="c-petal c-petal8"></div>
+    </div>
+
+    <div class="card-front">
+        <div style="font-size:22px; color:#d63384; font-weight:bold;">Tap to Open 💌</div>
+    </div>
+    <div class="card-inside">
+        <div class="text-one">
+            <h1>母亲节快乐</h1>
+            <p>感谢你不是超人</p >
+            <p>却为我变成了万能</p >
+            <p>小时候你陪我蹒跚学步</p >
+            <p>未来我陪你夕阳漫步</p >
+            <p>你用青春换我岁岁平安</p >
+            <p>我用成长陪你年年欢喜</p >
+            <p>世界上最美好的事是</p >
+            <p>你陪我长大，我陪你变老</p >
+            <p>妈妈，我爱你，永远爱你</p >
+
+            <p class="signature">—— 杨鑫宇 敬上</p >
+
+            <div class="egg-buttons">
+                <button class="agree-btn">我爱妈妈</button>
+            </div>
+            <div class="success-tip">🎉 愿妈妈平安健康，永远温柔快乐～</div>
+        </div>
+    </div>
+</div>
+<script>
+const heartsContainer = document.querySelector('.hearts-container');
+const checkbox = document.getElementById('open');
+const agreeBtn = document.querySelector('.agree-btn');
+const successTip = document.querySelector('.success-tip');
+const loveLanguages = [
+    "妈妈我爱你", "辛苦了", "感谢有你", "永远美丽", "健康平安",
+    "母亲节快乐", "我永远爱你", "您最伟大", "平安喜乐"
+];
+const heartColors = ['#ff4d94', '#ff66a3', '#ff80b3', '#ff99c2', '#d63384'];
+let heartCount = 0;
+let intervalId;
+const config = {
+    maxHearts: 40,
+    createInterval: 350,
+    heartLifetime: 12000,
+    activeMaxHearts: 80,
+    activeCreateInterval: 120
+};
+function createHeartWithText() {
+    const currentMax = checkbox.checked ? config.activeMaxHearts : config.maxHearts;
+    if (heartCount >= currentMax) return;
+    const heartItem = document.createElement('div');
+    heartItem.classList.add('heart-item');
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    const randomColor = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.setProperty('--heart-color', randomColor);
+    const text = document.createElement('div');
+    text.classList.add('love-text');
+    text.textContent = loveLanguages[Math.floor(Math.random() * loveLanguages.length)];
+    heartItem.appendChild(heart);
+    heartItem.appendChild(text);
+    heartItem.style.left = Math.random() * 90 + 5 + 'vw';
+    const size = Math.random() * 6 + 6;
+    heart.style.width = size + 'px';
+    heart.style.height = size + 'px';
+    heart.style.setProperty('--pseudo-size', size + 'px');
+    text.style.fontSize = (size * 1.1) + 'px';
+    heartItem.style.animationDuration = Math.random() * 8 + 6 + 's';
+    heartsContainer.appendChild(heartItem);
+    heartCount++;
+    setTimeout(() => {
+        if (heartItem.parentNode) {
+            heartItem.remove();
+            heartCount--;
+        }
+    }, config.heartLifetime);
+}
+function startHeartAnimation() {
+    intervalId = setInterval(createHeartWithText, config.createInterval);
+}
+startHeartAnimation();
+checkbox.addEventListener('change', function() {
+    clearInterval(intervalId);
+    if (this.checked) {
+        intervalId = setInterval(createHeartWithText, config.activeCreateInterval);
+        this.disabled = true;
+    } else {
+        intervalId = setInterval(createHeartWithText, config.createInterval);
+    }
+});
+agreeBtn.addEventListener('click', function() {
+    successTip.style.display = 'block';
+    agreeBtn.disabled = true;
+    clearInterval(intervalId);
+    intervalId = setInterval(createHeartWithText, 80);
+});
+window.addEventListener('beforeunload', () => {
+    clearInterval(intervalId);
+});
+</script>
+</body>
